@@ -2,6 +2,10 @@
 
 Independent plugin for OpenCode Desktop.
 
+![Project editor with color palette, icon library and live preview](https://github.com/ChrizzElabs/opencode-project-images/releases/download/v1.0.0/project-images-editor.png)
+
+The screenshot shows the German interface in the tested build.
+
 ## Installation on Windows
 
 Use OpenCode Desktop **2.5.0** (Windows x64). Extract the ZIP, then add a `file:`
