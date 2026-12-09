@@ -23,20 +23,13 @@ uninstall, remove this plugin's entry and reopen Desktop. Your saved images and
 colors remain in the project; library symbols use their neutral artwork without
 the plugin's display styles.
 
-## Projektbilder bearbeiten
+## Customize a project
 
-Öffne **Projekt bearbeiten**. Bildauswahl, Farbpalette und Symbolbibliothek
-erscheinen direkt am Bildfeld. Du kannst auch über **Einstellungen →
-Projektbilder** ein Projekt wählen.
+Open **Edit project**. The image picker, color palette and symbol library appear next to the project image. You can also choose a project under **Settings > Project Images**.
 
-- Wähle eine eigene Bilddatei (z. B. PNG oder SVG), ziehe sie auf die Vorschau
-  oder wähle eines der zwölf Bibliothekssymbole.
-- Die Projektfarbe färbt gewählte Bibliothekssymbole ein. Die Bibliothek
-  bleibt grau. Eine eigene Bilddatei behält ihre Originalfarben.
-- Die Vorschau und der Projektkopf reagieren sofort. **Speichern** übernimmt
-  nur die geänderten Felder. Klicke dieselbe gewählte Farbe erneut, um sie
-  zurückzusetzen, oder **Eigenes Bild entfernen**, um zum Standardbild
-  zurückzukehren. Beide Änderungen werden erst beim Speichern übernommen.
+- Pick an image file (such as PNG or SVG), drag it onto the preview, or choose one of the twelve library symbols.
+- The project color tints a selected library symbol. The library itself stays gray. Custom files keep their original colors.
+- The preview and project header update immediately. **Save** applies the changes. Select the current color again to reset it, or remove the custom image to restore the default. Both resets take effect when saved.
 
 ## Source
 
