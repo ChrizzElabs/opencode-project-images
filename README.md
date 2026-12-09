@@ -1,6 +1,6 @@
-# Project Images for OpenCode
+# OpenCode Extension: Project Images
 
-Independent plugin for OpenCode Desktop. Public release candidate. No open-source license is granted.
+Independent plugin for OpenCode Desktop.
 
 ## Installation on Windows
 
@@ -36,3 +36,7 @@ Open **Edit project**. The image picker, color palette and symbol library appear
 `dist/gui-experimental.cjs` is the editable source and the GUI entry point.
 It is loaded as-is and uses the GUI SDK and Solid provided by OpenCode.
 No build step, vendored libraries, or server component are required.
+
+## License
+
+[MIT](LICENSE). External dependencies retain their own licenses.

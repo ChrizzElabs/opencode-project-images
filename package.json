@@ -1,10 +1,15 @@
 {
   "name": "opencode-project-images",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0",
   "private": true,
-  "license": "UNLICENSED",
-  "description": "Custom project images, symbol library and native project colors for OpenCode Desktop.",
-  "files": ["dist/gui-experimental.cjs", "README.md", "RELEASE-NOTES.md"],
+  "license": "MIT",
+  "description": "Project Images for OpenCode Desktop",
+  "files": [
+    "dist/gui-experimental.cjs",
+    "README.md",
+    "RELEASE-NOTES.md",
+    "LICENSE"
+  ],
   "exports": {
     "./gui-experimental": "./dist/gui-experimental.cjs"
   }

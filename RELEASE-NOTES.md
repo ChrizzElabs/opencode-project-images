@@ -1,8 +1,3 @@
-## Project Images 1.0.0-rc.1
+# Project Images 1.0.0
 
-- Use a custom image or SVG, or choose from twelve built-in symbols.
-- Preview changes under **Edit project**. Save or reset the image and OpenCode project color independently.
-- Custom images keep their original colors. Library symbols use the selected project color.
-- Standalone desktop plugin: no chat or session management. Existing project images are preserved.
-
-Tested with OpenCode Desktop 2.5.0 on Windows x64. This is a public release candidate without an open-source license.
+Choose a custom project image or a built-in symbol, preview it, and change project colors independently. The GUI is unchanged from the release candidate tested on OpenCode Desktop 2.5.0 for Windows x64.
