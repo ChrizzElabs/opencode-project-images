@@ -2,9 +2,10 @@
 
 Independent plugin for OpenCode Desktop.
 
-![Project editor with color palette, icon library and live preview](https://github.com/ChrizzElabs/opencode-project-images/releases/download/v1.0.0/project-images-editor.png)
+The editor follows the language selected in **Settings > Preferences** in
+OpenCode. German and English are supported; other languages use English.
 
-The screenshot shows the German interface in the tested build.
+![Project Images editor showing the English interface, color palette and symbol library](https://github.com/ChrizzElabs/opencode-project-images/releases/download/v1.1.0/project-images-editor-en.png)
 
 ## Installation on Windows
 

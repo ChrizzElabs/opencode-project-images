@@ -4,35 +4,64 @@ const { Plugin, Command, SettingsPage, Style } = require("@opencode/plugin/gui")
 const { batch, createSignal, onCleanup, createComponent, mergeProps } = require("solid-js");
 const { Dynamic, render } = require("solid-js/web");
 
+const messages = {
+  en: {
+    settings: "Project Images", heading: "Project image and color", open: "Edit project image and color",
+    project: "Project", chooseProject: "Choose a project", color: "Project color", image: "Project image",
+    chooseImage: "Choose image file…", previewImage: "Project image preview", preview: "Preview",
+    draft: "Unsaved draft", library: "Symbol library", close: "Close", removeImage: "Remove custom image",
+    save: "Save", saved: "Saved.", reading: "Reading image…", invalidImage: "Choose an image file.",
+    imageReadFailed: "Could not read the image file.", resetColor: "{{color}} – reset selection",
+    projectMissing: "Could not identify this project on the selected server.",
+    noProjects: "There are no editable projects on this server.", listFailed: "Could not load projects.",
+    saveFailed: "Could not save: {{error}}", unconfirmed: "OpenCode did not confirm the change.",
+    orange: "Orange", yellow: "Yellow", cyan: "Cyan", green: "Green", red: "Red",
+    pink: "Pink", blue: "Blue", purple: "Purple", gray: "Gray",
+    folder: "Project", ai: "AI", code: "Code", automation: "Automation", docs: "Knowledge & writing",
+    film: "Film & editing", audio: "Audio & speech", design: "Design & graphics",
+    storage: "Data & archive", test: "Tests & lab", web: "Web & network",
+    photo: "Photo & image",
+  },
+  de: {
+    settings: "Projektbilder", heading: "Projektbild und Projektfarbe", open: "Projektbild und Projektfarbe bearbeiten",
+    project: "Projekt", chooseProject: "Projekt wählen", color: "Projektfarbe", image: "Projektbild",
+    chooseImage: "Bilddatei auswählen …", previewImage: "Projektbild-Vorschau", preview: "Vorschau",
+    draft: "Entwurf · ungespeichert", library: "Symbolbibliothek", close: "Schließen",
+    removeImage: "Eigenes Bild entfernen", save: "Speichern", saved: "Gespeichert.",
+    reading: "Bild wird gelesen …", invalidImage: "Bitte eine Bilddatei auswählen.",
+    imageReadFailed: "Bilddatei konnte nicht gelesen werden.", resetColor: "{{color}} – Auswahl zurücksetzen",
+    projectMissing: "Dieses Projekt konnte auf dem ausgewählten Server nicht eindeutig gefunden werden.",
+    noProjects: "Auf diesem Server gibt es keine bearbeitbaren Projekte.",
+    listFailed: "Projektliste konnte nicht geladen werden.", saveFailed: "Speichern fehlgeschlagen: {{error}}",
+    unconfirmed: "OpenCode hat die Änderung nicht bestätigt.",
+    orange: "Orange", yellow: "Gelb", cyan: "Cyan", green: "Grün", red: "Rot",
+    pink: "Pink", blue: "Blau", purple: "Violett", gray: "Grau",
+    folder: "Projekt", ai: "KI", code: "Code", automation: "Automatisierung", docs: "Wissen & Texte",
+    film: "Film & Schnitt", audio: "Audio & Sprache", design: "Design & Grafik",
+    storage: "Daten & Archiv", test: "Tests & Labor", web: "Web & Netzwerk",
+    photo: "Foto & Bild",
+  },
+};
+
 function el(component, props = {}) {
   return createComponent(Dynamic, mergeProps({ component }, props));
 }
 
 const NEUTRAL_GLYPH = "#a1a1aa";
 const PROJECT_COLORS = [
-  ["orange", "Orange", "#f97316"], ["yellow", "Gelb", "#eab308"],
-  ["cyan", "Cyan", "#06b6d4"], ["green", "Grün", "#22c55e"],
-  ["red", "Rot", "#ef4444"], ["pink", "Pink", "#ec4899"],
-  ["blue", "Blau", "#3b82f6"], ["purple", "Violett", "#a855f7"],
-  ["gray", "Grau", NEUTRAL_GLYPH],
+  ["orange", "#f97316"], ["yellow", "#eab308"],
+  ["cyan", "#06b6d4"], ["green", "#22c55e"],
+  ["red", "#ef4444"], ["pink", "#ec4899"],
+  ["blue", "#3b82f6"], ["purple", "#a855f7"],
+  ["gray", NEUTRAL_GLYPH],
 ];
 // Keep the marker so symbols saved by the original editor still render correctly.
 const SYMBOL_HEADER = '<svg xmlns="http://www.w3.org/2000/svg" data-sm-symbol="1" viewBox="0 0 48 48">';
 const SYMBOL_URI = "data:image/svg+xml;base64,";
 
 const STYLE_PRESETS = [
-  { key: "folder", label: "Projekt" },
-  { key: "ai", label: "KI" },
-  { key: "code", label: "Code" },
-  { key: "automation", label: "Automatisierung" },
-  { key: "docs", label: "Wissen & Texte" },
-  { key: "film", label: "Film & Schnitt" },
-  { key: "audio", label: "Audio & Sprache" },
-  { key: "image", label: "Foto & Bild" },
-  { key: "design", label: "Design & Grafik" },
-  { key: "storage", label: "Daten & Archiv" },
-  { key: "test", label: "Tests & Labor" },
-  { key: "web", label: "Web & Netzwerk" },
+  "folder", "ai", "code", "automation", "docs", "film", "audio",
+  "image", "design", "storage", "test", "web",
 ];
 
 const GLYPH_PATHS = {
@@ -80,6 +109,7 @@ function createVisibleScan(readHidden, scan) {
 }
 
 function setup(ctx) {
+  const t = (key, params) => ctx.t(key, params);
   const [projects, setProjects] = createSignal([]);
   const [selectedProjectID, setSelectedProjectID] = createSignal();
   const [selectedStyle, setSelectedStyle] = createSignal();
@@ -91,7 +121,7 @@ function setup(ctx) {
   const [showIconModal, setShowIconModal] = createSignal(false);
   const [projectEditor, setProjectEditor] = createSignal();
   const selectedProject = () => projects().find(project => project.id === selectedProjectID());
-  const projectName = project => project?.name || project?.canonical?.split(/[\\/]/).filter(Boolean).pop() || project?.id || "Projekt";
+  const projectName = project => project?.name || project?.canonical?.split(/[\\/]/).filter(Boolean).pop() || project?.id || t("project");
   const displayedColor = project =>
     (project?.id === selectedProjectID() ? colorDraft() : undefined) ?? project?.icon?.color;
   const displayedOverride = project =>
@@ -122,10 +152,10 @@ function setup(ctx) {
       setProjects(available);
       if (!selectedProject()) selectProject(available[0]?.id);
       if (!available.length) setStatusMessage(editor
-        ? "Dieses Projekt konnte auf dem ausgewählten Server nicht eindeutig gefunden werden."
-        : "Auf diesem Server gibt es keine bearbeitbaren Projekte.");
+        ? "projectMissing"
+        : "noProjects");
     } catch {
-      if (request === projectLoad) setStatusMessage("Projektliste konnte nicht geladen werden.");
+      if (request === projectLoad) setStatusMessage("listFailed");
     }
   }
 
@@ -186,7 +216,7 @@ function setup(ctx) {
     if (!file || !selectedProject() || isBusy()) return;
     setStatusMessage("");
     if (!file.type.startsWith("image/")) {
-      setStatusMessage("Bitte eine Bilddatei auswählen.");
+      setStatusMessage("invalidImage");
       return;
     }
     const request = ++imageRead;
@@ -200,7 +230,7 @@ function setup(ctx) {
     };
     reader.onerror = () => {
       if (request !== imageRead) return;
-      setStatusMessage("Bilddatei konnte nicht gelesen werden.");
+      setStatusMessage("imageReadFailed");
       setIsReading(false);
     };
     reader.readAsDataURL(file);
@@ -238,17 +268,18 @@ function setup(ctx) {
         icon,
       });
       if (updated.id !== project.id || !Object.entries(icon).every(([field, value]) => (updated.icon?.[field] ?? "") === value)) {
-        throw new Error("OpenCode hat die Änderung nicht bestätigt.");
+        setStatusMessage("unconfirmed");
+        return;
       }
       projectLoad++;
       batch(() => {
         setProjects(previous => previous.map(item => item.id === project.id ? updated : item));
         resetImageDraft();
         setColorDraft(undefined);
-        setStatusMessage("Gespeichert.");
+        setStatusMessage("saved");
       });
     } catch (e) {
-      setStatusMessage(`Speichern fehlgeschlagen: ${e.message || e}`);
+      setStatusMessage(() => () => t("saveFailed", { error: e.message || String(e) }));
     } finally {
       setIsBusy(false);
     }
@@ -314,7 +345,7 @@ function setup(ctx) {
               class: props.imageClass,
               "data-slot": "project-avatar-image",
               draggable: false,
-              alt: props.alt,
+              get alt() { return props.alt; },
               get hidden() { return !displayedImage(props.project); },
               get src() { return displayedImage(props.project); },
             }),
@@ -356,7 +387,7 @@ function setup(ctx) {
               children: [
                 el("div", {
                   children: [
-                    el("h3", { id: "pi-appearance-title", children: "Projektbild und Projektfarbe" }),
+                    el("h3", { id: "pi-appearance-title", get children() { return t("heading"); } }),
                   ],
                 }),
                 el("button", {
@@ -365,7 +396,7 @@ function setup(ctx) {
                   onClick: closeIconModal,
                   get hidden() { return !!projectEditor(); },
                   get disabled() { return isBusy(); },
-                  "aria-label": "Schließen",
+                  get ["aria-label"]() { return t("close"); },
                   children: "✕",
                 }),
               ],
@@ -376,7 +407,7 @@ function setup(ctx) {
               class: "pi-modal-section",
               get hidden() { return !!projectEditor(); },
               children: [
-                  el("div", { class: "pi-field-label", children: "Projekt wählen" }),
+                  el("div", { class: "pi-field-label", get children() { return t("chooseProject"); } }),
                 el("div", {
                   class: "pi-project-grid-compact",
                   get children() {
@@ -412,21 +443,21 @@ function setup(ctx) {
                 el("div", {
                   class: "pi-field-label",
                   children: [
-                    "Projektfarbe",
+                    el("span", { get children() { return t("color"); } }),
                     el("div", {
                       class: "pi-color-presets",
                       role: "group",
-                      "aria-label": "Projektfarbe",
-                      children: PROJECT_COLORS.map(([key, label, hex]) => el("button", {
+                      get ["aria-label"]() { return t("color"); },
+                      children: PROJECT_COLORS.map(([key, hex]) => el("button", {
                         type: "button",
                         class: "pi-color-dot",
                         style: { background: hex },
                         get title() {
                           return displayedColor(selectedProject()) && projectColor(displayedColor(selectedProject())) === key
-                            ? `${label} – Auswahl zurücksetzen`
-                            : label;
+                            ? t("resetColor", { color: t(key) })
+                            : t(key);
                         },
-                        "aria-label": label,
+                        get ["aria-label"]() { return t(key); },
                         get ["aria-pressed"]() {
                           const color = displayedColor(selectedProject());
                           return Boolean(color) && projectColor(color) === key;
@@ -440,13 +471,13 @@ function setup(ctx) {
                 el("div", {
                   class: "pi-field-label",
                   children: [
-                    el("span", { children: "Projektbild" }),
+                    el("span", { get children() { return t("image"); } }),
                     el("button", {
                       type: "button",
                       class: "pi-btn",
                       get disabled() { return isBusy() || !selectedProject(); },
                       onClick: () => imageSource?.click(),
-                      children: "Bilddatei auswählen …",
+                      get children() { return t("chooseImage"); },
                     }),
                     el("input", {
                       type: "file",
@@ -475,7 +506,7 @@ function setup(ctx) {
                           get project() { return selectedProject(); },
                            class: "pi-icon-preview-wrap-mini",
                            imageClass: "pi-preview-img",
-                           alt: "Projektbild-Vorschau",
+                           get alt() { return t("previewImage"); },
                           onDragOver: event => event.preventDefault(),
                           onDrop: event => {
                             event.preventDefault();
@@ -488,7 +519,7 @@ function setup(ctx) {
                         }),
                         el("small", {
                           class: "pi-preview-caption",
-                          get children() { return hasDraft() ? "Entwurf · ungespeichert" : "Vorschau"; },
+                          get children() { return t(hasDraft() ? "draft" : "preview"); },
                         }),
                       ],
                     }),
@@ -498,19 +529,19 @@ function setup(ctx) {
                 el("div", {
                   class: "pi-controls-col-mini",
                   children: [
-                    el("div", { class: "pi-field-label", children: "Symbolbibliothek" }),
+                    el("div", { class: "pi-field-label", get children() { return t("library"); } }),
                     el("div", {
                       class: "pi-style-grid-mini",
-                      children: STYLE_PRESETS.map((st) =>
+                      children: STYLE_PRESETS.map((key) =>
                         el("button", {
                           type: "button",
-                          get class() { return `pi-style-btn-mini ${selectedStyle() === st.key ? "is-active" : ""}`; },
+                          get class() { return `pi-style-btn-mini ${selectedStyle() === key ? "is-active" : ""}`; },
                           get disabled() { return isBusy() || !selectedProject(); },
-                          get ["aria-pressed"]() { return selectedStyle() === st.key; },
-                          onClick: () => previewSymbol(st.key),
+                          get ["aria-pressed"]() { return selectedStyle() === key; },
+                          onClick: () => previewSymbol(key),
                           children: [
-                            el("img", { src: generateSvgBase64Uri(st.key), alt: "" }),
-                            el("span", { children: st.label }),
+                            el("img", { src: generateSvgBase64Uri(key), alt: "" }),
+                            el("span", { get children() { return t(key === "image" ? "photo" : key); } }),
                           ],
                         })
                       ),
@@ -523,7 +554,11 @@ function setup(ctx) {
             el("p", {
               role: "status",
               class: "pi-appearance-status",
-              get children() { return isReading() ? "Bild wird gelesen …" : statusMessage(); },
+              get children() {
+                if (isReading()) return t("reading");
+                const status = statusMessage();
+                return typeof status === "function" ? status() : status ? t(status) : "";
+              },
             }),
 
             // Footer
@@ -536,21 +571,21 @@ function setup(ctx) {
                   onClick: closeIconModal,
                   get hidden() { return !!projectEditor(); },
                   get disabled() { return isBusy(); },
-                  children: "Schließen",
+                  get children() { return t("close"); },
                 }),
                 el("button", {
                   type: "button",
                   class: "pi-btn pi-btn-ghost",
                   get disabled() { return isBusy() || !displayedOverride(selectedProject()); },
                   onClick: previewImageRemoval,
-                  children: "Eigenes Bild entfernen",
+                  get children() { return t("removeImage"); },
                 }),
                 el("button", {
                   type: "button",
                   class: "pi-btn pi-btn-success pi-btn-large",
                   get disabled() { return isBusy() || isReading() || !selectedProject() || !hasDraft(); },
                   onClick: saveProjectAppearance,
-                  children: "Speichern",
+                  get children() { return t("save"); },
                 }),
               ],
             }),
@@ -564,7 +599,7 @@ function setup(ctx) {
     type: "button",
     class: "pi-btn pi-btn-primary",
     onClick: openIconModal,
-    children: "Projektbild und Projektfarbe bearbeiten",
+    get children() { return t("open"); },
   });
 
   if (typeof document !== "undefined") {
@@ -591,7 +626,7 @@ function setup(ctx) {
     filters.setAttribute("height", "0");
     filters.setAttribute("aria-hidden", "true");
     filters.style.position = "absolute";
-    filters.innerHTML = `<defs>${PROJECT_COLORS.map(([key, , hex]) =>
+    filters.innerHTML = `<defs>${PROJECT_COLORS.map(([key, hex]) =>
       `<filter id="pi-project-tint-${key}" color-interpolation-filters="sRGB"><feFlood flood-color="${hex}"/><feComposite in2="SourceAlpha" operator="in"/></filter>`
     ).join("")}</defs>`;
     modalHost.before(filters);
@@ -609,16 +644,16 @@ function setup(ctx) {
 
   ctx.add(SettingsPage, {
     id: "project-images-settings",
-    title: "Projektbilder",
+    get title() { return t("settings"); },
     icon: "photo",
     render: projectEditorButton,
   });
 
-  ctx.add(Command, {
+  ctx.add(Command, () => ({
     id: "project-images-open",
-    title: "Projektbild und Projektfarbe bearbeiten",
+    title: t("open"),
     run: openIconModal,
-  });
+  }));
 
   // Match just our transparent library symbols, never tint uploaded images.
   const symbolPrefix = SYMBOL_URI + btoa(SYMBOL_HEADER.slice(0, SYMBOL_HEADER.length - SYMBOL_HEADER.length % 3));
@@ -939,6 +974,6 @@ function setup(ctx) {
   );
 }
 
-const pluginDefinition = Plugin.define({ setup });
+const pluginDefinition = Plugin.define({ i18n: messages, setup });
 module.exports = pluginDefinition;
 module.exports.default = pluginDefinition;
