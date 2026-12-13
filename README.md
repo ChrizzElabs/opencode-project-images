@@ -9,7 +9,27 @@ OpenCode. German and English are supported; other languages use English.
 
 ## Installation on Windows
 
-Use OpenCode Desktop **2.5.0** (Windows x64). Extract the ZIP, then add a `file:`
+Use OpenCode Desktop **2.5.0 or 2.5.1** (Windows x64).
+
+### Setup
+
+Run the x64 setup as your Windows user. It defaults to your Windows display
+language (German or English, with English fallback). It installs to
+`%USERPROFILE%\.config\opencode\plugins\opencode-project-images`, or to the
+equivalent discovery directory under `OPENCODE_CONFIG_DIR` or
+`XDG_CONFIG_HOME` if set in the setup process. It leaves OpenCode's settings
+and project data alone.
+
+If upgrading from a ZIP, remove the old `file:` entry for Project Images
+from your configuration so only the setup copy is loaded. Close Desktop
+and restart its local OpenCode service after changing versions. To roll
+back, uninstall the setup from Windows Settings, restore the previous
+ZIP registration and restart Desktop and its service. Keep the prior ZIP
+until the upgrade has been verified.
+
+### ZIP / CLI configuration
+
+Extract the ZIP, then add a `file:`
 URL for the folder containing `package.json` to `plugins` in the global
 OpenCode configuration (`%USERPROFILE%\.config\opencode\opencode.json` by
 default; edit `opencode.jsonc` instead if that is your existing config).
