@@ -42,6 +42,10 @@ Open **Edit project**. The image picker, color palette and symbol library appear
 It is loaded as-is and uses the GUI SDK and Solid provided by OpenCode.
 No build step, vendored libraries, or server component are required.
 
+## Support
+
+[Support ChrizzElabs on Ko-fi](https://ko-fi.com/chrizzelabs) with a voluntary contribution. Contributions do not unlock access or perks.
+
 ## License
 
 [MIT](LICENSE). External dependencies retain their own licenses.
